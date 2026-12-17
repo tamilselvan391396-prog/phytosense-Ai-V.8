@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: phytosense-pro-field-ai
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

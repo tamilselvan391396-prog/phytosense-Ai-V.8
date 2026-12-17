@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7ef" />
+    <meta name="description" content="PhytoSense Pro crop intelligence workspace with browser-based pretrained vision inference." />
+    <title>PhytoSense Pro | Crop Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="PhytoSense Pro home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span><strong>PhytoSense</strong><small>PRO / FIELD AI</small></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview"><span class="nav-icon">◈</span> Overview</a>
+          <a class="nav-item" href="#scan-lab"><span class="nav-icon">⌁</span> Scan lab <em>01</em></a>
+          <a class="nav-item" href="#history"><span class="nav-icon">↺</span> Field log</a>
+          <a class="nav-item" href="#model-card"><span class="nav-icon">✣</span> Model card</a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="field-card">
+          <div class="field-card-top"><span class="status-dot"></span> FIELD MODE</div>
+          <strong>Ready for your next scan</strong>
+          <p>Low-bandwidth friendly. Results stay on this device until you export them.</p>
+          <button class="text-button" id="resetWorkspace">Reset workspace <span>↗</span></button>
+        </div>
+        <div class="sidebar-footer"><span class="avatar">TS</span><span><strong>ThunderBoltz</strong><small>Research prototype</small></span><span class="more">•••</span></div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="topbar">
+          <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong>OVERVIEW</strong></div>
+          <div class="top-actions"><span class="sync-status"><span class="status-dot"></span> Local model ready</span><button class="icon-button" aria-label="Notifications">♧</button><button class="profile-button" aria-label="Profile">TS</button></div>
+        </header>
+
+        <section class="page-intro" id="overview">
+          <div>
+            <p class="eyebrow">SMART FARMING <span>•</span> CLEARER SIGNALS</p>
+            <h1>Crop intelligence,<br /><span>in one field-ready workspace.</span></h1>
+            <p class="intro-copy">Turn a leaf photo or field recording into an explainable first read — built for the moment you are standing next to the crop.</p>
+          </div>
+          <div class="intro-actions"><button class="button button-primary" id="jumpToScan"><span>＋</span> Start a scan</button><button class="button button-quiet" id="downloadReport">Export report <span>↗</span></button></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Workspace summary">
+          <article class="metric-card"><div class="metric-label">MODEL READINESS <span class="info-dot">i</span></div><div class="metric-value"><strong id="modelReadiness">86</strong><span>%</span><span class="trend up">↑ 4.2%</span></div><div class="metric-note">Browser inference available</div></article>
+          <article class="metric-card"><div class="metric-label">SCANS THIS WEEK <span class="info-dot">i</span></div><div class="metric-value"><strong id="scanCount">12</strong><span class="trend neutral">+ 3 new</span></div><div class="metric-note">Across 4 crop types</div></article>
+          <article class="metric-card"><div class="metric-label">SIGNALS CAPTURED <span class="info-dot">i</span></div><div class="metric-value"><strong>06</strong><span class="trend neutral">visual + audio</span></div><div class="metric-note">Evidence-led field log</div></article>
+          <article class="metric-card accent-card"><div class="metric-label">LAST FIELD NOTE <span class="info-dot">i</span></div><div class="metric-value"><strong>2h</strong><span>ago</span></div><div class="metric-note">North plot · tomato</div><span class="metric-spark">↗</span></article>
+        </section>
+
+        <section class="workspace-grid" id="scan-lab">
+          <div class="scan-panel panel-card">
+            <div class="panel-heading"><div><p class="eyebrow">FIELD SCAN / 01</p><h2>What are you checking today?</h2></div><span class="live-pill"><span class="status-dot"></span> LIVE</span></div>
+            <div class="scan-tabs" role="tablist" aria-label="Scan type"><button class="scan-tab active" id="plantTab" role="tab" aria-selected="true"><span>◒</span> Plant photo</button><button class="scan-tab" id="audioTab" role="tab" aria-selected="false"><span>◌</span> Insect audio</button></div>
+
+            <div class="scan-body" id="plantPanel" role="tabpanel">
+              <div class="field-row"><label for="cropType">CROP TYPE</label><select id="cropType"><option value="other">Not sure / other crop</option><option value="tomato">Tomato</option><option value="rice">Paddy / rice</option><option value="banana">Banana</option><option value="chilli">Chilli</option><option value="cotton">Cotton</option></select></div>
+              <div class="upload-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload a plant image">
+                <div class="upload-illustration"><span>✦</span><span>♧</span><span>·</span></div>
+                <strong id="uploadTitle">Drop a leaf image here</strong><p id="uploadHint">JPG, PNG or WEBP · Best with one affected leaf in daylight</p>
+                <div class="upload-actions"><label class="button button-dark" for="imageInput">Choose image</label><button class="button button-outline" id="demoImage">Load demo leaf</button></div>
+                <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              </div>
+              <div class="scan-footer"><div class="model-chip"><span class="model-orb">✣</span><span><strong>MobileNetV2</strong><small>pretrained visual model</small></span></div><button class="button button-primary" id="analyzePlant" disabled>Analyze image <span>→</span></button></div>
+            </div>
+
+            <div class="scan-body hidden" id="audioPanel" role="tabpanel">
+              <div class="audio-intro"><div class="audio-icon">⌁</div><div><strong>Listen for insect activity</strong><p>Upload a field recording or capture a short signal. Audio features are summarized locally.</p></div></div>
+              <div class="audio-recorder"><div class="waveform" id="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="record-controls"><button class="record-button" id="recordButton" aria-label="Record audio"><span></span></button><div><strong id="recordStatus">Tap to record up to 10 seconds</strong><small id="recordTimer">00:00</small></div><label class="button button-outline" for="audioInput">Upload audio</label></div><input id="audioInput" type="file" accept="audio/*" hidden /></div>
+              <div class="scan-footer"><div class="model-chip"><span class="model-orb">≈</span><span><strong>Field signal analyzer</strong><small>local feature extraction</small></span></div><button class="button button-primary" id="analyzeAudio" disabled>Read signal <span>→</span></button></div>
+            </div>
+          </div>
+
+          <aside class="result-panel panel-card" id="resultPanel" aria-live="polite">
+            <div class="panel-heading result-heading"><div><p class="eyebrow">FIELD NOTE / OUTPUT</p><h2 id="resultTitle">Your next signal</h2></div><button class="icon-button" id="clearResult" aria-label="Clear result">×</button></div>
+            <div class="empty-result" id="emptyResult"><div class="empty-orbit"><span>✣</span></div><strong>Bring a signal into focus.</strong><p>Upload an image or recording and the local model will return an explainable first read.</p><div class="empty-list"><span>01</span> Visual pattern recognition<small>MobileNetV2 inference</small><span>02</span> Crop-aware field context<small>Practical next steps</small></div></div>
+            <div class="result-content hidden" id="resultContent"><div class="result-banner"><div class="result-image-wrap"><img id="resultImage" alt="Analyzed plant" /></div><div><span class="result-kicker" id="resultKicker">VISUAL CLASSIFICATION</span><h3 id="prediction">Preparing result…</h3><div class="confidence"><span>confidence</span><strong id="confidenceValue">—</strong></div></div></div><div class="health-score"><div><span class="result-kicker">FIELD READINESS</span><strong id="healthScore">—<small>/ 100</small></strong></div><div class="score-ring" id="scoreRing"><span></span></div></div><div class="result-section"><span class="result-kicker">WHAT THE MODEL SAW</span><p id="observation">The model’s visual signal will appear here.</p></div><div class="result-section"><span class="result-kicker">NEXT BEST STEP</span><div class="next-step"><span>↗</span><p id="nextStep">Capture a second photo from a wider angle and compare.</p></div></div><div class="result-meta"><span id="modelUsed">Model: MobileNetV2</span><span id="resultTime">Just now</span></div></div>
+          </aside>
+        </section>
+
+        <section class="lower-grid" id="history">
+          <div class="recent-panel panel-card"><div class="section-heading"><div><p class="eyebrow">FIELD LOG</p><h2>Recent scans</h2></div><a href="#history" class="view-all">View all <span>→</span></a></div><div class="scan-list"><div class="scan-row"><div class="scan-thumb tomato-thumb">♧</div><div><strong>Tomato · leaf check</strong><small>North plot · Today, 09:42</small></div><span class="scan-tag tag-watch">Review</span><span class="row-arrow">→</span></div><div class="scan-row"><div class="scan-thumb rice-thumb">⌁</div><div><strong>Paddy · field audio</strong><small>East bund · Yesterday, 16:18</small></div><span class="scan-tag tag-clear">Clear signal</span><span class="row-arrow">→</span></div><div class="scan-row"><div class="scan-thumb banana-thumb">✦</div><div><strong>Banana · leaf check</strong><small>Shade house · 18 Dec, 11:06</small></div><span class="scan-tag tag-watch">Review</span><span class="row-arrow">→</span></div></div></div>
+          <div class="model-card panel-card" id="model-card"><div class="section-heading"><div><p class="eyebrow">MODEL CARD</p><h2>Know your signal</h2></div><span class="model-status">v2.1</span></div><div class="model-visual"><div class="model-orb large">✣</div><div><strong>MobileNetV2</strong><p>Pretrained on ImageNet · runs in your browser</p></div></div><div class="model-facts"><div><span>TYPE</span><strong>Vision classifier</strong></div><div><span>PRIVACY</span><strong>On-device first</strong></div><div><span>USE FOR</span><strong>Pattern screening</strong></div></div><div class="model-disclaimer"><span>i</span><p>Not a disease diagnosis. Use this first read to decide what to photograph next, then confirm with an agronomist or lab.</p></div></div>
+        </section>
+        <footer class="page-footer"><span>© 2026 PhytoSense Pro</span><span>Built for smarter, evidence-led crop monitoring.</span><span>Prototype · v2.1</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

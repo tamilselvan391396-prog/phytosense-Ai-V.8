@@ -1,0 +1,10 @@
+{
+  "name": "phytosense-pro-field-ai",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Portable PhytoSense Pro crop intelligence interface with browser-side pretrained vision inference.",
+  "scripts": {
+    "start": "npx serve .",
+    "preview": "npx serve ."
+  }
+}
